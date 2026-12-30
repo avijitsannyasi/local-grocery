@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a3d28">
+<title>Rural Grocery · Live demo</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/images/icon.svg">
+<link rel="stylesheet" href="assets/css/app.css">
+<style>
+    html { background: #0a3d28; }
+  body { background: var(--leaf-deep); color: #fff; }
+  .demo { max-width: 1360px; margin: 0 auto; padding: 28px 24px 40px; display: grid; gap: 28px; }
+  .demo h1 { font-size: 40px; font-weight: 800; font-stretch: 108%; line-height: 1.02; margin: 26px 0 12px; }
+  .demo .lead { color: #cfe2d6; max-width: 46ch; }
+  .steps { counter-reset: s; margin: 22px 0; display: grid; gap: 12px; color: #dcebe1; }
+  .steps li { counter-increment: s; padding-left: 38px; position: relative; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: -1px; width: 25px; height: 25px; border-radius: 6px; background: var(--mari); color: #221700; font-weight: 800; text-align: center; line-height: 27px; }
+  .open { display: grid; gap: 10px; grid-template-columns: 1fr 1fr; }
+  .ghost { background: rgba(255,255,255,.12); } .ghost:hover { background: rgba(255,255,255,.2); }
+  .phones { display: none; }
+  .phone h2 { font-size: 17px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+  .phone h2 a { font-size: 14px; font-weight: 600; color: #cfe2d6; text-decoration: underline; }
+  .phone iframe { width: 100%; height: min(800px, calc(100vh - 110px)); min-height: 560px; border: 8px solid #06281a; border-radius: 30px; background: var(--bg); display: block; }
+  @media (min-width: 1100px) { .demo { grid-template-columns: minmax(280px, 1fr) minmax(0, 820px); align-items: start; } .phones { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <section>
+    <div class="logo" style="color:#fff"><img src="assets/images/icon.svg" alt=""><span>Rural Grocery<small style="color:#a9c6b5">Deganga</small></span></div>
+    <h1>One order, from cart to doorstep</h1>
+    <p class="lead">The customer's phone and the shop's phone share the same data. What happens on one shows up on the other.</p>
+    <ol class="steps">
+      <li>Shop: log in with the number already filled in.</li>
+      <li>Customer: add items, open the cart and place the order.</li>
+      <li>Shop: the new order rings. Accept it, pack it, choose a truck.</li>
+      <li>Customer: watch the status change, or send a chat message.</li>
+      <li>Shop: enter the cash and mark it delivered. Stock and sales update.</li>
+    </ol>
+    <div class="open"><a class="btn mari" href="customer/home.html">Open the shop</a><a class="btn ghost" href="admin/dashboard.html">Open shop panel</a></div>
+    <p style="margin-top:14px"><button class="link" id="reset" style="color:#cfe2d6;text-decoration:underline">Start the demo again</button></p>
+  </section>
+  <section class="phones" aria-label="Live demo">
+    <div class="phone"><h2>Customer <a href="customer/home.html" target="_blank" rel="noopener">Full screen</a></h2><iframe data-src="customer/home.html" title="Customer's phone"></iframe></div>
+    <div class="phone"><h2>Shop panel <a href="admin/dashboard.html" target="_blank" rel="noopener">Full screen</a></h2><iframe data-src="admin/dashboard.html" title="Shop's phone"></iframe></div>
+  </section>
+</main>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/store.js"></script>
+<script>
+  const frames = document.querySelectorAll('iframe');
+  const load = () => { if (matchMedia('(min-width: 1100px)').matches) frames.forEach((f) => { if (!f.src) f.src = f.dataset.src; }); };
+  load(); addEventListener('resize', load);
+  document.getElementById('reset').onclick = () => {
+    if (!confirm('Clear all demo orders and changes, and start again?')) return;
+    DB.reset(); frames.forEach((f) => { if (f.src) f.src = f.dataset.src; });
+  };
+</script>
+</body>
+</html>

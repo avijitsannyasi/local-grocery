@@ -1,0 +1,13 @@
+{
+  "name": "Rural Grocery",
+  "short_name": "Grocery",
+  "description": "Order daily groceries from your village shop. Cash on delivery.",
+  "start_url": "./customer/home.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f1f5f1",
+  "theme_color": "#0e6b41",
+  "icons": [
+    { "src": "assets/images/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
